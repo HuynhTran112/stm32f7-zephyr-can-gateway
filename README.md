@@ -247,7 +247,7 @@ Mỗi lần bơm lỗi, log cảnh báo `Sai ma CRC-8` (ví dụ nhận `0xFD`, 
 
 ### 6. Khung trùng lặp Rolling Counter (`can inject replay`)
 
-![replay](img/hinh6.jpg)
+![replay](img/hình6.jpg)
 
 Tương tự mục 5 nhưng với lỗi trùng Counter: log ghi `Duplicate Frame ID 0x123 ... Replay Attack`, `can stat` tăng mục `Frame bi trung lap` (còn `Frame sai ma CRC-8` giữ nguyên 0). Hai loại vi phạm dùng chung một ngưỡng 3 nên lần thứ 3 cũng kích hoạt `DTC_U0401`.
 
