@@ -4,3 +4,6 @@
 *.hex
 .vscode/
 
+
+*.map
+*.o

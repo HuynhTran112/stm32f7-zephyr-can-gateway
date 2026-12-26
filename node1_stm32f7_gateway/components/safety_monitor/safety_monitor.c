@@ -15,6 +15,7 @@ static K_MUTEX_DEFINE(s_dtc_mutex);
 static uint16_t s_active_dtcs[8];
 static uint8_t  s_dtc_count = 0;
 static uint32_t s_last_msg_time = 0;
+static uint8_t  s_e2e_fault_count = 0;
 
 static void add_dtc_internal(uint16_t dtc)
 {
@@ -30,7 +31,26 @@ static void add_dtc_internal(uint16_t dtc)
 void safety_monitor_init(void)
 {
     s_dtc_count = 0;
+    s_e2e_fault_count = 0;
     s_last_msg_time = k_uptime_get_32();
+}
+
+void safety_monitor_report_e2e_error(void)
+{
+    k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    s_e2e_fault_count++;
+    if (s_e2e_fault_count >= 3) {
+        add_dtc_internal(DTC_U0401);
+    }
+    k_mutex_unlock(&s_dtc_mutex);
+}
+
+uint8_t safety_monitor_get_e2e_fault_count(void)
+{
+    k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    uint8_t cnt = s_e2e_fault_count;
+    k_mutex_unlock(&s_dtc_mutex);
+    return cnt;
 }
 
 void safety_monitor_update(const VehicleTelemetry_t *tel)
@@ -74,15 +94,53 @@ void safety_monitor_clear_dtc(void)
 {
     k_mutex_lock(&s_dtc_mutex, K_FOREVER);
     s_dtc_count = 0;
+    s_e2e_fault_count = 0;
     s_last_msg_time = k_uptime_get_32();
     LOG_INF("DTC Reset: Toan bo ma loi chan doan da duoc xoa sach.");
+    k_mutex_unlock(&s_dtc_mutex);
+}
+
+void safety_monitor_clear_single_dtc(uint16_t dtc)
+{
+    k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    for (uint8_t i = 0; i < s_dtc_count; i++) {
+        if (s_active_dtcs[i] == dtc) {
+            for (uint8_t j = i; j < s_dtc_count - 1; j++) {
+                s_active_dtcs[j] = s_active_dtcs[j + 1];
+            }
+            s_dtc_count--;
+            if (dtc == DTC_U0401) {
+                s_e2e_fault_count = 0;
+            }
+            LOG_INF("DTC Clear Single: Da xoa ma loi 0x%04X.", dtc);
+            break;
+        }
+    }
     k_mutex_unlock(&s_dtc_mutex);
 }
 
 bool safety_monitor_is_fault_active(void)
 {
     k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    if ((uint32_t)(k_uptime_get_32() - s_last_msg_time) > 1000) {
+        add_dtc_internal(DTC_U0100);
+    }
     bool active = (s_dtc_count > 0);
     k_mutex_unlock(&s_dtc_mutex);
     return active;
+}
+
+void safety_monitor_simulate_timeout(void)
+{
+    k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    add_dtc_internal(DTC_U0100);
+    k_mutex_unlock(&s_dtc_mutex);
+}
+
+bool safety_monitor_is_can_timed_out(void)
+{
+    k_mutex_lock(&s_dtc_mutex, K_FOREVER);
+    bool timed_out = ((uint32_t)(k_uptime_get_32() - s_last_msg_time) > 1000);
+    k_mutex_unlock(&s_dtc_mutex);
+    return timed_out;
 }

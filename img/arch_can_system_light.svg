@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="452" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.6" fill="#0F172A">2-NODE AUTOMOTIVE CAN TELEMATICS &amp; E2E ARCHITECTURE</text>
+  <text x="932" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#64748B">ISO 11898 · 500 kbps · AUTOSAR E2E Profile 1</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- ==================== NODE 2: STM32F103 (x=24..314) ==================== -->
+  <rect x="24" y="66" width="290" height="366" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="40" y="80" width="74" height="20" rx="5" fill="#CCFBF1"/>
+  <text x="77" y="93.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F766E">NODE 2</text>
+  <text x="124" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">STM32F103 · Bare-Metal</text>
+  <text x="40" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748B">Cortex-M3 @ 72 MHz · APB1 36 MHz</text>
+
+  <!-- Card 1: Multi-rate scheduler -->
+  <rect x="40" y="126" width="258" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Multi-Rate Powertrain Scheduler</text>
+  <text x="52" y="167" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0F766E">0x123 Engine (20 ms) : Spd, RPM, Temp</text>
+  <text x="52" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">0x124 Trans  (50 ms) : Gear, Torque</text>
+  <text x="52" y="203" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">0x125 Brake (100 ms) : Brake %, Wheel</text>
+
+  <!-- Card 2: E2E Encoder -->
+  <rect x="40" y="236" width="258" height="78" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="257" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">AUTOSAR E2E Profile 1 Encoder</text>
+  <text x="52" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">CRC-8 (Poly 0x2F, 256-Byte LUT)</text>
+  <text x="52" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748B">Data ID 0x1A2B + Per-ID 4-Bit Counter</text>
+
+  <!-- Card 3: bxCAN1 TX Mailboxes -->
+  <rect x="40" y="328" width="258" height="86" rx="8" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.4"/>
+  <text x="52" y="349" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">bxCAN1 Register Driver</text>
+  <text x="52" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">3x Hardware TX Mailboxes (TME0..2)</text>
+  <text x="52" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748B">BRP=4, TS1=14, TS2=3 (83.3% Sample)</text>
+  <text x="52" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#0F766E">Ratio 5 : 2 : 1 Burst Arbitration</text>
+
+  <line x1="169" y1="222" x2="169" y2="232" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-t)"/>
+  <line x1="169" y1="314" x2="169" y2="324" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arr-t)"/>
+
+  <!-- ==================== CENTER: PHYSICAL CAN BUS (x=352..578) ==================== -->
+  <rect x="352" y="66" width="226" height="366" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="465" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PHYSICAL CAN 2.0B BUS</text>
+
+  <!-- Transceiver Pair + Bus -->
+  <rect x="368" y="114" width="194" height="146" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4" filter="url(#sh)"/>
+  <text x="465" y="137" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Differential Twisted Pair</text>
+  <text x="465" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#B45309">500 kbps · CAN_H / CAN_L</text>
+  <line x1="386" y1="172" x2="544" y2="172" stroke="#D97706" stroke-width="2"/>
+  <line x1="386" y1="184" x2="544" y2="184" stroke="#D97706" stroke-width="2"/>
+  <rect x="384" y="168" width="10" height="20" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <rect x="536" y="168" width="10" height="20" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="465" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#475569">2x SN65HVD230 Transceivers</text>
+  <text x="465" y="223" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#475569">2x 120 Ohm Term (Req ~ 60 Ohm)</text>
+  <text x="465" y="240" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B">Shared Common GND Reference</text>
+
+  <!-- 8-Byte E2E Frame Format Card -->
+  <rect x="368" y="280" width="194" height="134" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#sh)"/>
+  <text x="465" y="302" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">8-Byte E2E Frame Payload</text>
+  <text x="382" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#B45309">Byte 0   : CRC-8 (SAE J1850)</text>
+  <text x="382" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#B45309">Byte 1   : 4-Bit Alive Counter</text>
+  <text x="382" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">Byte 2-5 : Little-Endian DBC</text>
+  <text x="382" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748B">Byte 6-7 : Reserved (0x00)</text>
+  <text x="382" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#0F766E">Std 11-Bit IDs: 0x123..0x125</text>
+
+  <!-- ==================== NODE 1: STM32F746 (x=616..936) ==================== -->
+  <rect x="616" y="66" width="320" height="366" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="632" y="80" width="74" height="20" rx="5" fill="#E0F2FE"/>
+  <text x="669" y="93.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369A1">NODE 1</text>
+  <text x="716" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">STM32F746 · Zephyr RTOS</text>
+  <text x="632" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748B">Cortex-M7 @ 216 MHz · Hardware MPU Stack Guard</text>
+
+  <!-- Filter + k_msgq -->
+  <rect x="632" y="126" width="288" height="62" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.3"/>
+  <text x="644" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#0F172A">bxCAN1 Hardware Filter &amp; k_msgq</text>
+  <text x="644" y="165" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#475569">ID 0x120 / Mask 0x7F8 -&gt; 16-Frame Queue</text>
+  <text x="644" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#0369A1">87.5% Sample Point + Bus-Off Auto Recovery</text>
+
+  <!-- can_worker_thread -->
+  <rect x="632" y="202" width="288" height="70" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="644" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0F172A">can_worker_thread</text>
+  <rect x="826" y="210" width="82" height="18" rx="4" fill="#E0F2FE"/>
+  <text x="867" y="222.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0369A1">Prio 5 · 2KB</text>
+  <text x="644" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">CRC-8 &amp; Rolling Counter Delta Verification</text>
+  <text x="644" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748B">Fixed-Point DBC Decode + k_mutex Data Freeze</text>
+
+  <!-- safety_thread -->
+  <rect x="632" y="286" width="288" height="62" rx="8" fill="#F8FAFC" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="644" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.8" font-weight="700" fill="#0F172A">safety_thread</text>
+  <rect x="826" y="294" width="82" height="18" rx="4" fill="#FEE2E2"/>
+  <text x="867" y="306.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#B91C1C">Prio 6 · 1KB</text>
+  <text x="644" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" fill="#475569">200 ms Watchdog: U0100, U0401, P0115, P0219</text>
+  <text x="644" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#64748B">3-Strike E2E Debounce &amp; PI1 Warning LED</text>
+
+  <!-- Shell CLI -->
+  <rect x="632" y="362" width="288" height="54" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="644" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#0F172A">Zephyr UART Shell CLI &amp; Fault Injector</text>
+  <text x="644" y="401" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#0369A1">vehicle status · can stat · dtc · can inject</text>
+
+  <!-- Internal Node 1 vertical arrows -->
+  <line x1="776" y1="188" x2="776" y2="198" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="776" y1="272" x2="776" y2="282" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="776" y1="348" x2="776" y2="358" stroke="#0284C7" stroke-width="1.6" marker-end="url(#arr-b)"/>
+
+  <!-- Node 2 -> Bus -> Node 1 orthogonal wires -->
+  <path d="M 298 371 L 332 371 L 332 178 L 364 178" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr-a)"/>
+  <path d="M 562 178 L 596 178 L 596 157 L 628 157" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arr-a)"/>
+</svg>

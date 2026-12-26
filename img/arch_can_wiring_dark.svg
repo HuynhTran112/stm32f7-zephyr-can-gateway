@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 254" width="960" height="254">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="956" height="250" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <text x="28" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.6" fill="#F0F6FC">HARDWARE PINOUT &amp; DIFFERENTIAL BUS WIRING</text>
+  <text x="932" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#8B949E">Measured Bus Resistance (Power Off): CAN_H &lt;-&gt; CAN_L = 55-65 Ohm</text>
+  <line x1="28" y1="45" x2="932" y2="45" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Node 2 MCU -->
+  <rect x="24" y="66" width="206" height="164" rx="10" fill="#161B22" stroke="#2DD4BF" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="38" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#E6EDF3">STM32F103 Blue Pill</text>
+  <text x="38" y="107" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#5EEAD4">Node 2 · Powertrain ECU</text>
+  <text x="38" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">PA12  ---&gt; CAN_TX</text>
+  <text x="38" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">PA11  &lt;--- CAN_RX</text>
+  <text x="38" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">3.3V / GND Power</text>
+  <text x="38" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#8B949E">PC13: 100 ms TX Blink LED</text>
+  <text x="38" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#8B949E">(Optional PB8/PB9 Remap)</text>
+
+  <!-- Transceiver 2 -->
+  <rect x="266" y="78" width="142" height="140" rx="9" fill="#161B22" stroke="#F59E0B" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="337" y="101" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#E6EDF3">SN65HVD230 #2</text>
+  <text x="337" y="118" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#FCD34D">3.3V Transceiver</text>
+  <text x="337" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA3AF">CTX / CRX (3.3V)</text>
+  <text x="337" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA3AF">Rs / STB -&gt; GND</text>
+  <text x="337" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#FCD34D">120 Ohm On-Board</text>
+
+  <!-- Transceiver 1 -->
+  <rect x="552" y="78" width="142" height="140" rx="9" fill="#161B22" stroke="#F59E0B" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="623" y="101" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#E6EDF3">SN65HVD230 #1</text>
+  <text x="623" y="118" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#FCD34D">3.3V Transceiver</text>
+  <text x="623" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA3AF">CTX / CRX (3.3V)</text>
+  <text x="623" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA3AF">STB &lt;- PI0 (LOW)</text>
+  <text x="623" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#FCD34D">120 Ohm On-Board</text>
+
+  <!-- Node 1 MCU -->
+  <rect x="730" y="66" width="206" height="164" rx="10" fill="#161B22" stroke="#38BDF8" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="744" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#E6EDF3">STM32F746G-DISCO</text>
+  <text x="744" y="107" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#7DD3FC">Node 1 · Zephyr Gateway</text>
+  <text x="744" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">PB9 (CN4 D14) -&gt; TX</text>
+  <text x="744" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">PB8 (CN4 D15) &lt;- RX</text>
+  <text x="744" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#9CA3AF">PI0 (CN7 D5)  -&gt; STB</text>
+  <text x="744" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#8B949E">PI1: Fault Alert LED</text>
+  <text x="744" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#8B949E">ST-LINK UART: 115200 bps</text>
+
+  <!-- MCU <-> Transceiver lines -->
+  <line x1="230" y1="128" x2="266" y2="128" stroke="#2DD4BF" stroke-width="1.8"/>
+  <line x1="230" y1="148" x2="266" y2="148" stroke="#2DD4BF" stroke-width="1.8"/>
+  <line x1="694" y1="128" x2="730" y2="128" stroke="#38BDF8" stroke-width="1.8"/>
+  <line x1="694" y1="148" x2="730" y2="148" stroke="#38BDF8" stroke-width="1.8"/>
+  <line x1="694" y1="168" x2="730" y2="168" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 2"/>
+
+  <!-- Center CAN_H / CAN_L / GND Trunk -->
+  <line x1="408" y1="118" x2="552" y2="118" stroke="#F59E0B" stroke-width="2.4"/>
+  <text x="480" y="110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCD34D">CAN_H (Twisted Pair)</text>
+
+  <line x1="408" y1="162" x2="552" y2="162" stroke="#F59E0B" stroke-width="2.4"/>
+  <text x="480" y="180" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#FCD34D">CAN_L (500 kbps)</text>
+
+  <!-- Termination Resistors between CAN_H and CAN_L -->
+  <line x1="424" y1="118" x2="424" y2="162" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="418" y="128" width="12" height="24" rx="2" fill="#33260E" stroke="#F59E0B" stroke-width="1.4"/>
+  <line x1="536" y1="118" x2="536" y2="162" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="530" y="128" width="12" height="24" rx="2" fill="#33260E" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="480" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#9CA3AF">120R || 120R</text>
+
+  <!-- Common GND -->
+  <line x1="408" y1="204" x2="552" y2="204" stroke="#8B949E" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="480" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#8B949E">Common GND</text>
+</svg>

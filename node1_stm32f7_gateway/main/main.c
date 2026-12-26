@@ -40,8 +40,8 @@ void can_worker_thread_entry(void *p1, void *p2, void *p3)
         /* Chờ gói tin CAN mới từ hàng đợi (Zero-CPU khi bus rảnh) */
         k_msgq_get(&raw_can_msgq, &rx_frame, K_FOREVER);
 
-        /* Giải mã Vector DBC và xác thực 3 lớp an toàn AUTOSAR E2E */
-        if (dbc_decode_vehicle_frame(rx_frame.data, rx_frame.dlc, &local_tel)) {
+        /* Giải mã Vector DBC theo từng CAN ID và xác thực 3 lớp an toàn AUTOSAR E2E */
+        if (dbc_decode_can_frame(rx_frame.id, rx_frame.data, rx_frame.dlc, &local_tel)) {
             /* Cập nhật thông số an toàn đa luồng bằng Mutex */
             k_mutex_lock(&g_telemetry_mutex, K_FOREVER);
             g_current_telemetry = local_tel;
@@ -50,10 +50,15 @@ void can_worker_thread_entry(void *p1, void *p2, void *p3)
             /* Gửi cập nhật sang hệ thống giám sát sự cố */
             safety_monitor_update(&local_tel);
 
-            LOG_INF("CAN Packet OK: Speed = %u km/h | RPM = %u | Temp = %d C",
-                    local_tel.speed_kmh, local_tel.engine_rpm, local_tel.coolant_temp);
+            LOG_DBG("CAN Frame 0x%03X OK: Spd=%u km/h | RPM=%u | Gear=%u | Torque=%u Nm | Brk=%u%%",
+                    rx_frame.id, local_tel.speed_kmh, local_tel.engine_rpm,
+                    local_tel.gear_pos, local_tel.engine_torque, local_tel.brake_pct);
         } else {
-            LOG_WRN("CAN Frame ID 0x%03X bi loi E2E hoac khong dung dinh dang!", rx_frame.id);
+            /* Khung tin loi E2E: Giu nguyen thong so cu (Data Freeze), cap nhat co canh bao */
+            k_mutex_lock(&g_telemetry_mutex, K_FOREVER);
+            g_current_telemetry.is_e2e_valid = false;
+            k_mutex_unlock(&g_telemetry_mutex);
+            LOG_DBG("CAN Frame ID 0x%03X bi loi E2E hoac khong dung dinh dang!", rx_frame.id);
         }
     }
 }

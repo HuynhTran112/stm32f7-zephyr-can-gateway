@@ -62,8 +62,15 @@ int can_gateway_init(void)
     /* C. Đăng ký callback giám sát lỗi Bus-Off */
     can_set_state_change_callback(can_dev, can_state_change_handler, NULL);
 
-    /* D. Bật chế độ Loopback để tự truyền/nhận độc lập trên 1 board mà không cần CAN Transceiver ngoài */
+    /* D. Cấu hình chế độ vận hành:
+     * - CAN_MODE_NORMAL: Chế độ mặc định kết nối mạng vật lý thật với Node STM32F103 ngoài.
+     * - CAN_MODE_LOOPBACK: Tự truyền nhận nội bộ khi chỉ test độc lập 1 board không có Transceiver.
+     */
+#if defined(USE_CAN_LOOPBACK_MODE)
     can_set_mode(can_dev, CAN_MODE_LOOPBACK);
+#else
+    can_set_mode(can_dev, CAN_MODE_NORMAL);
+#endif
 
     /* E. Bắt đầu kích hoạt bộ điều khiển CAN */
     ret = can_start(can_dev);
@@ -72,10 +79,10 @@ int can_gateway_init(void)
         return ret;
     }
 
-    /* E. Cấu hình bộ lọc phần cứng nhận ID 0x123 (Standard ID) */
+    /* E. Cấu hình bộ lọc phần cứng nhận dải ID 0x120 - 0x127 (bao gồm 0x123, 0x124, 0x125) */
     const struct can_filter rx_filter = {
-        .id = 0x123,
-        .mask = 0x7FF, /* So khớp chính xác ID 0x123 */
+        .id = 0x120,
+        .mask = 0x7F8, /* Mặt nạ 0x7F8: Lọc 3 bit thấp để bắt trọn chùm 3 bản tin Powertrain */
         .flags = 0
     };
 
@@ -86,7 +93,7 @@ int can_gateway_init(void)
         return ret;
     }
 
-    LOG_INF("CAN Gateway da san sang! Filter ID=0x123 da nap thanh cong.");
+    LOG_INF("CAN Gateway da san sang! Filter Bank (0x120-0x127) da nap thanh cong.");
     return 0;
 }
 
