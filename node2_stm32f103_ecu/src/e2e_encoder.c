@@ -2,13 +2,13 @@
  * ==============================================================================
  * File: stm32f103_node/src/e2e_encoder.c
  * Target: STM32F103 Powertrain ECU Simulator
- * Purpose: AUTOSAR E2E Profile 1 (SAE J1850 CRC-8 0x2F) & DBC Signal Packing
+ * Purpose: AUTOSAR E2E Profile 1 (CRC-8H2F CRC-8 0x2F) & DBC Signal Packing
  * ==============================================================================
  */
 
 #include "e2e_encoder.h"
 
-/* Bảng tra nhanh Lookup Table AUTOSAR E2E CRC-8 (Đa thức SAE J1850 0x2F, Tối ưu hóa chu kỳ CPU) */
+/* Bảng tra nhanh Lookup Table AUTOSAR E2E CRC-8 (Đa thức AUTOSAR CRC-8H2F 0x2F, Tối ưu hóa chu kỳ CPU) */
 static const uint8_t e2e_crc8_table[256] = {
     0x00, 0x2F, 0x5E, 0x71, 0xBC, 0x93, 0xE2, 0xCD, 0x57, 0x78, 0x09, 0x26, 0xEB, 0xC4, 0xB5, 0x9A,
     0xAE, 0x81, 0xF0, 0xDF, 0x12, 0x3D, 0x4C, 0x63, 0xF9, 0xD6, 0xA7, 0x88, 0x45, 0x6A, 0x1B, 0x34,
@@ -30,7 +30,7 @@ static const uint8_t e2e_crc8_table[256] = {
 
 /**
  * @brief Tính toán mã kiểm tra toàn vẹn dữ liệu AUTOSAR E2E Profile 1 (Lookup Table)
- * Đa thức: 0x2F (SAE J1850 CRC-8), Seed: 0xFF, Final XOR: 0xFF
+ * Đa thức: 0x2F (AUTOSAR CRC-8H2F), Seed: 0xFF, Final XOR: 0xFF
  */
 static uint8_t compute_e2e_crc8(const uint8_t *data, uint8_t len, uint16_t data_id)
 {

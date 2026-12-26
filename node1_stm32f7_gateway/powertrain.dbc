@@ -58,7 +58,7 @@ BO_ 293 Chassis_Brake_Data: 8 ECU_Powertrain
 CM_ BU_ Gateway_Node "Node 1: STM32F746 Telematics Gateway running Zephyr RTOS";
 CM_ BU_ ECU_Powertrain "Node 2: STM32F103 Bare-Metal Engine/Transmission/Chassis ECU Simulator";
 CM_ BO_ 291 "Engine Telemetry Frame (CAN ID 0x123, Mailbox 0, Period 100ms)";
-CM_ SG_ 291 E2E_CRC "AUTOSAR E2E Profile 1 CRC-8 (SAE J1850 poly 0x2F, Seed 0xFF, XOR 0xFF, Data ID 0x1A2B)";
+CM_ SG_ 291 E2E_CRC "AUTOSAR E2E Profile 1 CRC-8 (CRC-8H2F poly 0x2F, Seed 0xFF, XOR 0xFF, Data ID 0x1A2B)";
 CM_ SG_ 291 Rolling_Counter "AUTOSAR E2E 4-bit Rolling Sequence Counter (0..15)";
 CM_ SG_ 291 Vehicle_Speed "Current vehicle road speed";
 CM_ SG_ 291 Engine_RPM "Engine crankshaft rotation speed with 0.25 resolution factor";
